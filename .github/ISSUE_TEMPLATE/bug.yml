@@ -1,0 +1,65 @@
+name: Bug
+description: Something in Spammy is broken or doesn't do what it says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Leave out tokens, session content and private code, and check screenshots and logs for them too.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a session from the page
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Spammy version
+      description: Run `spammy status`. Copy only the version, as the rest can name your machine.
+      placeholder: v0.700.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - WSL
+        - Windows
+    validations:
+      required: true
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Which agent was the session running?
+      multiple: true
+      options:
+        - Claude Code
+        - Codex
+        - OpenCode
+        - None, or not about a session
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Remove tokens, session content, private code, and names of machines or projects you don't want public.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you submit
+      options:
+        - label: I've left out tokens, session content and private code.
+          required: true
