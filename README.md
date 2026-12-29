@@ -7,31 +7,49 @@ Run several coding agents at once and answer them all from one browser tab. Spam
 - **Questions and permission prompts come to the page.** Answer there or in the terminal: the first answer wins, and the other side clears.
 - **All its sessions in one list**, grouped by project, with what each one is doing. Open one to read its conversation and reply.
 - **Sessions keep running when you close the tab.** They run in tmux on your machine, and `spammy attach` opens one in your terminal.
-- **It runs on your own machine.** The page is on `localhost` and needs a token, and other machines can't open it unless you turn that on.
+- **It runs on your own machine.** The page is on `localhost` and needs a token. Your phone and other machines can't open it unless you turn that on with `spammy remote on`.
 
 ## Requirements
 
 - Linux, Windows with WSL, or Windows itself. There is no macOS version.
-- Node 18 or later.
-- At least one of [Claude Code](https://code.claude.com/docs/en/setup), Codex or OpenCode.
-- On Linux and WSL: tmux and systemd. On WSL, turn systemd on with `systemd=true` under `[boot]` in `/etc/wsl.conf`.
+- Node 18 or later, and Git.
+- At least one of [Claude Code](https://code.claude.com/docs/en/setup), Codex or OpenCode, already signed in: run it once by itself first.
+- On Linux and WSL: tmux and systemd. On WSL, put `systemd=true` under `[boot]` in `/etc/wsl.conf`, and `instanceIdleTimeout=-1` under `[general]` in `%USERPROFILE%\.wslconfig` on Windows, so WSL doesn't shut down with your last terminal. Then run `wsl --shutdown` in PowerShell and open WSL again.
 - On Windows: Git for Windows, and [psmux](https://github.com/psmux/psmux) 3.4 or later.
 
 ## Install
 
+On Linux and WSL, first give npm a folder you own, so the install needs no `sudo` and Spammy can update itself:
+
+```bash
+npm config set prefix ~/.local
+mkdir -p ~/.local/bin && source ~/.profile
+```
+
+Then, on any system:
+
 ```bash
 npm i -g @grainboxlimited/spammy
 spammy setup
+```
+
+On Windows, run these at the PC itself, not over SSH. `spammy setup` asks for permission and for your Windows password, because Spammy runs as a Windows service signed in as you. Windows keeps the password; Spammy doesn't save it.
+
+Open a new terminal, and:
+
+```bash
 spammy open
 ```
 
-`spammy open` prints the page's address and the token to enter there.
+It prints the page's address and the token to enter there. Then start a first session, in a Git repo with an `origin` remote:
 
-Sign in to your agent once in a terminal (run `claude`, `codex` or `opencode`), then start a session with **New** on the page. Spammy shows the sessions it starts, not ones you started yourself in another terminal.
+```bash
+spammy-listener start work "Ask me a question about this repo"
+```
 
-If `npm i -g` fails with `EACCES` on Linux or WSL, run `npm config set prefix ~/.local` once and try again. On Windows, `spammy setup` asks for permission and for your Windows password, because Spammy runs as a Windows service signed in as you. Windows keeps the password; Spammy doesn't save it.
+The session works in its own clone and shows on the page with its question. It runs Claude Code; add `--harness codex` or `--harness opencode` for another agent. Spammy shows the sessions it starts, not ones you started yourself in another terminal.
 
-The [npm page](https://www.npmjs.com/package/@grainboxlimited/spammy) covers settings, updating, HTTPS and opening the page from other machines.
+The [npm page](https://www.npmjs.com/package/@grainboxlimited/spammy) covers settings, updating, HTTPS, opening the page from your phone, and showing several machines on one page.
 
 ## Analytics
 
